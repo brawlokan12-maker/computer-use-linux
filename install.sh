@@ -72,7 +72,7 @@ pychk "import Xlib" "python-xlib (görünür ajan imleci)" "sudo apt install pyt
 pychk "import mcp" "mcp (MCP adaptörü, opsiyonel)" "pip install 'mcp>=2'"
 
 echo
-if ! echo ":$PATH:" | grep -q ":$BIN:"; then
+if [[ ":$PATH:" != *":$BIN:"* ]]; then
   echo "⚠  $BIN PATH'te değil. Kabuk profiline ekle:"
   echo "     export PATH=\"$BIN:\$PATH\""
 fi

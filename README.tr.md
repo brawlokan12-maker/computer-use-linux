@@ -10,7 +10,7 @@
   <p align="center">
     <a href="https://github.com/omerdeb/computer-use-linux/stargazers"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-stars.svg" alt="GitHub yıldızları"></a>
     <a href="https://github.com/omerdeb/computer-use-linux/releases/latest"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-release.svg" alt="Son sürüm"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/blob/badges/clones-history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fomerdeb%2Fcomputer-use-linux%2Fbadges%2Fclones.json&style=flat-square&color=1b5ea8" alt="Kümülatif tekil GitHub klonları"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/blob/badges/clones-history.json"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-clones.svg" alt="Kümülatif tekil GitHub klonları"></a>
     <a href="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml"><img src="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml/badge.svg?branch=master" alt="Testler"></a>
     <a href="#platform-desteği"><img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-0c0f14?style=flat-square" alt="Platform: Linux | Windows | macOS"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-8f8a7f?style=flat-square" alt="Lisans: MIT"></a>

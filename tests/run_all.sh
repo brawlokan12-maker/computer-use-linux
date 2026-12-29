@@ -2,7 +2,7 @@
 # Tüm testler. Girdi enjeksiyonu yapan testler yalnızca izole sandbox'ta koşar;
 # gerçek masaüstünde yalnızca salt-okuma testleri çalışır.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit
 fail=0
 # 77 = gereken bileşimci/araç yok, test atlandı (başarısızlık sayılmaz)
 run() {

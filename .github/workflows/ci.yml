@@ -6,6 +6,15 @@ on:
   pull_request:
 
 jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Lint shell scripts with ShellCheck
+        run: shellcheck -S warning install.sh deploy/install-service.sh tests/*.sh
+
   headless-tests:
     runs-on: ubuntu-latest
     strategy:

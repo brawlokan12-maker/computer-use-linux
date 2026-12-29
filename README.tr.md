@@ -8,10 +8,17 @@
   <p align="center"><strong><a href="#kurulum">Kurulum</a></strong> · <strong><a href="https://computeruselinux.vercel.app/tr/">Web sitesi</a></strong> · <a href="./README.md">English</a></p>
 
   <p align="center">
-    <a href="https://github.com/omerdeb/computer-use-linux/stargazers"><img src="https://img.shields.io/github/stars/omerdeb/computer-use-linux?style=flat-square&color=f2922b" alt="GitHub yıldızları"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/releases/latest"><img src="https://img.shields.io/github/v/release/omerdeb/computer-use-linux?style=flat-square&color=38bdf8" alt="Son sürüm"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/omerdeb/computer-use-linux/ci.yml?branch=master&style=flat-square&label=tests" alt="Testler"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/stargazers"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-stars.svg" alt="GitHub yıldızları"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/releases/latest"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-release.svg" alt="Son sürüm"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/blob/badges/clones-history.json"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-clones.svg" alt="Kümülatif tekil GitHub klonları"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml"><img src="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml/badge.svg?branch=master" alt="Testler"></a>
+    <a href="#platform-desteği"><img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-0c0f14?style=flat-square" alt="Platform: Linux | Windows | macOS"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-8f8a7f?style=flat-square" alt="Lisans: MIT"></a>
+  </p>
+
+  <p align="center">
+    Sponsorumuz<br>
+    <a href="https://sentry.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/sentry-wordmark-light.svg"><img src="./docs/assets/sentry-wordmark-dark.svg" alt="Sentry" width="150"></picture></a>
   </p>
 </div>
 
@@ -254,7 +261,7 @@ Girdi enjeksiyonu testleri gerçek masaüstüne ve farene dokunmayan izole ortam
 - **Katkı:** [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyabilir, [Katkıya Başla tartışmasına](https://github.com/omerdeb/computer-use-linux/discussions/93) uğrayabilir ya da [`good first issue`](https://github.com/omerdeb/computer-use-linux/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) ve [`help wanted`](https://github.com/omerdeb/computer-use-linux/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) etiketlerine bakabilirsin. Katkılar memnuniyetle karşılanır — issue veya PR açmak için yıldız şart değil (yıldız vermek her zaman destek olur!).
 - **Güvenlik:** Güvenlik açıklarını [SECURITY.md](SECURITY.md) üzerinden gizlice bildir.
 - **Üçüncü parti bildirimleri:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — girdi kirası ve anlık görüntü ref fikirleri [`vercel-labs/agent-desktop`](https://github.com/vercel-labs/agent-desktop) (Apache-2.0) projesinden; ek compositor, terminal, AT-SPI sertleştirmesi ve arka plan girdi kanalları [`agent-sh/computer-use-linux`](https://github.com/agent-sh/computer-use-linux) (MIT) projesinden uyarlanmıştır.
-- **omerdeb'in diğer projeleri:** [Zen Browser Lite](https://github.com/omerdeb/zen-browser-lite) ([site](https://zenbrowserlite.vercel.app)) · [NexGuard](https://github.com/omerdeb/nexguard) ([site](https://nexguard.duckdns.org)) · [MAD68 HE Studio](https://github.com/omerdeb/mad68-linux) · [Colab LLM Launcher](https://github.com/omerdeb/colab-llm-launcher) · [YouTube](https://www.youtube.com/@omerdeb)
+- **omerdeb'in diğer projeleri:** [Zen Browser Lite](https://github.com/omerdeb/zen-browser-lite) ([site](https://zenbrowserlite.vercel.app)) · [NexGuard](https://github.com/omerdeb/nexguard) ([site](https://nexguard.duckdns.org)) · [Colab LLM Launcher](https://github.com/omerdeb/colab-llm-launcher) · [YouTube](https://www.youtube.com/@omerdeb)
 - **Lisans:** [MIT](LICENSE) · Geliştiren: [omerdeb](https://github.com/omerdeb)
 
 ### Katkıda Bulunanlar

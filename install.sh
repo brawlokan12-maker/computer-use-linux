@@ -5,6 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="${CUL_BIN:-$HOME/bin}"
 DRY_RUN=0
+UNINSTALL=0
 
 usage() {
     cat <<EOF
@@ -15,6 +16,7 @@ and check runtime dependencies.
 
 Options:
   --dry-run   Print planned wrapper paths without writing any files
+  --uninstall Remove installed wrapper scripts from \$CUL_BIN
   -h, --help  Show this help message and exit
 EOF
 }
@@ -22,10 +24,22 @@ EOF
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --dry-run) DRY_RUN=1; shift ;;
+        --uninstall) UNINSTALL=1; shift ;;
         -h|--help) usage; exit 0 ;;
         *) echo "error: unknown option: $1" >&2; exit 1 ;;
     esac
 done
+
+if [[ $UNINSTALL -eq 1 ]]; then
+    for name in computer-use-linux computer-use-linux-agent computer-use-linux-http computer-use-linux-mcp; do
+        rm -f "$BIN/$name"
+    done
+    if [[ -L "$BIN/cul" ]] && [[ "$(readlink "$BIN/cul")" == "computer-use-linux" ]]; then
+        rm -f "$BIN/cul"
+    fi
+    echo "✓ Removed Computer Use Linux wrappers from $BIN"
+    exit 0
+fi
 
 echo "Computer Use Linux installer"
 echo "  project : $ROOT"

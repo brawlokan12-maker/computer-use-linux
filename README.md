@@ -9,12 +9,17 @@
   <p align="center"><strong><a href="#install">Install</a></strong> · <strong><a href="#how-it-compares">Comparison</a></strong> · <strong><a href="docs/HARNESSES.md">Harness Matrix</a></strong> · <strong><a href="SECURITY.md">Security</a></strong> · <strong><a href="https://github.com/omerdeb/computer-use-linux/releases/latest">Releases</a></strong> · <strong><a href="https://computeruselinux.vercel.app">Website</a></strong> · <a href="./README.tr.md">Türkçe</a></p>
 
   <p align="center">
-    <a href="https://github.com/omerdeb/computer-use-linux/stargazers"><img src="https://img.shields.io/github/stars/omerdeb/computer-use-linux?style=flat-square&color=f2922b" alt="GitHub stars"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/releases/latest"><img src="https://img.shields.io/github/v/release/omerdeb/computer-use-linux?style=flat-square&color=38bdf8" alt="GitHub release"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/blob/badges/clones-history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fomerdeb%2Fcomputer-use-linux%2Fbadges%2Fclones.json&style=flat-square&color=1b5ea8" alt="Cumulative unique GitHub clones"></a>
-    <a href="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/omerdeb/computer-use-linux/ci.yml?branch=master&style=flat-square&label=tests" alt="Tests"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/stargazers"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-stars.svg" alt="GitHub stars"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/releases/latest"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-release.svg" alt="GitHub release"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/blob/badges/clones-history.json"><img src="https://raw.githubusercontent.com/omerdeb/omerdeb/output/computer-use-linux-clones.svg" alt="Cumulative unique GitHub clones"></a>
+    <a href="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml"><img src="https://github.com/omerdeb/computer-use-linux/actions/workflows/ci.yml/badge.svg?branch=master" alt="Tests"></a>
     <a href="#platform-support"><img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-0c0f14?style=flat-square" alt="Platform: Linux | Windows | macOS"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-8f8a7f?style=flat-square" alt="License: MIT"></a>
+  </p>
+
+  <p align="center">
+    Sponsored by<br>
+    <a href="https://sentry.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/sentry-wordmark-light.svg"><img src="./docs/assets/sentry-wordmark-dark.svg" alt="Sentry" width="150"></picture></a>
   </p>
 </div>
 

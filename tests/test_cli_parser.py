@@ -347,6 +347,25 @@ class TestCliParser(unittest.TestCase):
             cli.cmd_screenshot(nr, bad_mw_args)
         self.assertFalse(nr.called)
 
+    def test_version_subcommand_outputs_package_version_without_desktop(self):
+        import json
+        from unittest import mock
+        from computer_use_linux import __version__
+
+        with mock.patch.object(cli, "_get_nr", side_effect=AssertionError("must not initialize desktop")):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["version"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(buf.getvalue().strip(), f"computer-use-linux {__version__}")
+
+            for argv in (["--json", "version"], ["version", "--json"]):
+                jbuf = io.StringIO()
+                with contextlib.redirect_stdout(jbuf):
+                    rc = cli.main(argv)
+                self.assertEqual(rc, 0)
+                self.assertEqual(json.loads(jbuf.getvalue()), {"version": __version__})
+
 
 if __name__ == "__main__":
     unittest.main()

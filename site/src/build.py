@@ -23,6 +23,7 @@ için derlemede çalıştırılamaz; yeni bir koşudan sonra elle güncellenir.
 """
 from __future__ import annotations
 
+import argparse
 import datetime
 import functools
 import html
@@ -447,6 +448,7 @@ S = {
         "spd6_d": "Give each agent a name with <code>--agent</code>. Each one gets its own service, its own pointer in its own colour and its own last screenshot, so one agent waiting never stalls another.",
         "spd6_m": "the other agent: 4.75 s → 0.2 s",
         "spd_measured": "Measured",
+        "spd_trace_cmd": "[trace] cmd click (service) 10.8 ms",
         "spd_cap": "Real output from a GTK test app on Xvfb; the first three numbers come from <code>computer-use-linux bench</code> and <code>CUL_TRACE=1</code> there. The last three were measured on a real KDE Plasma desktop with three monitors.",
         "sh15": "v0.7 speed: a background service for the CLI, a ref fast path, batches with <code>do</code> and <code>cul_batch</code>, <code>--after</code> change reports, <code>wait</code>, <code>click-text</code>, <code>fill</code>, <code>bench</code> and per-step timing",
         "sh16": "v0.8 expansion: background input (KDE/GNOME virtual pen, CDP DevTools, Hyprland key-state), bundled GNOME Shell extension, <code>niri</code>/<code>labwc</code>/<code>i3</code>, <code>kitty</code>/<code>wezterm</code>/<code>screen</code>, MCP <code>ToolAnnotations</code>, <code>.claude-plugin</code> marketplace manifest, AT-SPI hardening &amp; 36 offline CI suites",
@@ -502,7 +504,7 @@ S = {
         "cta_h": "Give your agent the desktop.",
         "cta_p": "Unpack, install, approve once. For questions about the project, a partnership or an investment, write to us.",
         "talk": "Talk to us", "foot_former": "Tux by Larry Ewing, drawn with The GIMP.", "foot_contact": "Contact",
-        "foot_security": "Security", "foot_contributing": "Contributing",
+        "foot_sponsor": "Sponsored by", "foot_security": "Security", "foot_contributing": "Contributing",
 
         "other_lang": "tr", "other_lang_label": "TR", "other_lang_name": "Türkçe", "other_lang_href": "/tr/",
         "home": "/", "path": "/", "media": "media/", "lang": "en", "og_locale": "en_US",
@@ -738,6 +740,7 @@ S = {
         "spd6_d": "Her ajana <code>--agent</code> ile ad ver. Her birinin kendi servisi, kendi renginde imleci ve kendi son ekran görüntüsü olur; bir ajanın beklemesi ötekini durdurmaz.",
         "spd6_m": "öteki ajan: 4,75 sn → 0,2 sn",
         "spd_measured": "Ölçülen",
+        "spd_trace_cmd": "[trace] komut click (servis) 10.8 ms",
         "spd_cap": "Xvfb'de bir GTK test uygulamasının gerçek çıktısı; ilk üç değer orada <code>computer-use-linux bench</code> ve <code>CUL_TRACE=1</code> ile ölçüldü. Son üçü üç monitörlü gerçek bir KDE Plasma masaüstünde ölçüldü.",
         "sh15": "v0.7 hız: CLI için arka plan servisi, ref hızlı yolu, <code>do</code> ve <code>cul_batch</code> ile toplu adımlar, <code>--after</code> değişiklik raporu, <code>wait</code>, <code>click-text</code>, <code>fill</code>, <code>bench</code> ve adım adım süre",
         "sh16": "v0.8 genişlemesi: arka plan girdisi (KDE/GNOME sanal kalem, CDP DevTools, Hyprland tuş durumu), paket içi GNOME Shell eklentisi, <code>niri</code>/<code>labwc</code>/<code>i3</code>, <code>kitty</code>/<code>wezterm</code>/<code>screen</code>, MCP <code>ToolAnnotations</code>, <code>.claude-plugin</code> eklenti manifesti, AT-SPI sertleştirme ve 36 çevrimdışı CI paketi",
@@ -793,7 +796,7 @@ S = {
         "cta_h": "Ajanına masaüstünü ver.",
         "cta_p": "Aç, kur, bir kez onayla. Proje, iş birliği ya da yatırım hakkında sorularınız için bize yazın.",
         "talk": "Bizimle konuşun", "foot_former": "Tux: Larry Ewing, The GIMP ile çizildi.", "foot_contact": "İletişim",
-        "foot_security": "Güvenlik", "foot_contributing": "Katkı",
+        "foot_sponsor": "Sponsorumuz", "foot_security": "Güvenlik", "foot_contributing": "Katkı",
 
         "other_lang": "en", "other_lang_label": "EN", "other_lang_name": "English", "other_lang_href": "/",
         "home": "/tr/", "path": "/tr/", "media": "../media/", "lang": "tr", "og_locale": "tr_TR",
@@ -1069,13 +1072,37 @@ def render(lang: str, st: dict[str, int]) -> str:
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build or verify static landing pages.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Render in memory and verify site/index.html and site/tr/index.html are up to date without writing.",
+    )
+    args = parser.parse_args(argv)
+
     missing = set(S["en"]) ^ set(S["tr"])
     if missing:
         raise SystemExit(f"diller arasında eksik anahtar: {sorted(missing)}")
     st = stats()
     targets = {"en": os.path.join(SITE, "index.html"),
                "tr": os.path.join(SITE, "tr", "index.html")}
+    if args.check:
+        out_of_date = []
+        for lang, path in targets.items():
+            expected = render(lang, st)
+            try:
+                with open(path, encoding="utf-8") as f:
+                    actual = f.read()
+            except FileNotFoundError:
+                actual = None
+            if actual != expected:
+                out_of_date.append(os.path.relpath(path, ROOT))
+        if out_of_date:
+            print(f"güncel değil (site/src/build.py çalıştırın): {', '.join(out_of_date)}", file=sys.stderr)
+            return 1
+        print("güncel: " + ", ".join(os.path.relpath(p, ROOT) for p in targets.values()))
+        return 0
     for lang, path in targets.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:

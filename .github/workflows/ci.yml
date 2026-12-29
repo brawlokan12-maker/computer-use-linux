@@ -29,13 +29,16 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -e ".[all]"
 
       - name: Check syntax of all Python files
-        run: python -m compileall -q core adapters tests
+        run: python -m compileall -q core adapters tests .github/scripts
 
       - name: Run headless test suites
         run: |
           set -euo pipefail
           for t in \
             test_version_sync.py \
+            test_plugin_manifests.py \
+            test_clones_badge.py \
+            test_site_build.py \
             test_smoke.py \
             test_snapshot.py \
             test_frame.py \
@@ -48,7 +51,9 @@ jobs:
             test_cursor_theme.py \
             test_cursor_feedback.py \
             test_cursor_daemon.py \
+            test_xcursor_helpers.py \
             test_cursor_macos.py \
+            test_wincursor_helpers.py \
             test_cursor_tint.py \
             test_gnome_logic.py \
             test_models.py \
@@ -66,6 +71,7 @@ jobs:
             test_http_server_edges.py \
             test_kwin_logic.py \
             test_install_script.py \
+            test_deploy_service_script.py \
             test_mcp_server.py \
             test_harnesses_docs.py \
             test_speed.py \
@@ -74,7 +80,8 @@ jobs:
             test_terminals_extra.py \
             test_background_input.py \
             test_screenshot_and_cursor_hide.py \
-            test_uia_logic.py; do
+            test_uia_logic.py \
+          test_ax_logic.py; do
             echo "=== Running tests/$t ==="
             env -u DISPLAY -u WAYLAND_DISPLAY -u DBUS_SESSION_BUS_ADDRESS python "tests/$t"
           done

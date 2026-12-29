@@ -11,6 +11,7 @@ WRAPPERS = (
     "computer-use-linux-http",
     "computer-use-linux-mcp",
 )
+INSTALL_SH = ROOT / "install.sh"
 
 
 class TestShellScriptsSyntax(unittest.TestCase):
@@ -31,7 +32,7 @@ class TestShellScriptsSyntax(unittest.TestCase):
     def test_install_then_uninstall_removes_wrappers_and_cul_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             bin_dir = Path(tmp) / "bin"
-            env = dict(os.environ, CUL_BIN=str(bin_dir))
+            env = dict(os.environ, CUL_BIN=str(bin_dir), PATH="/usr/bin:/bin")
 
             res_install = subprocess.run(
                 ["bash", str(ROOT / "install.sh")],
@@ -60,7 +61,7 @@ class TestShellScriptsSyntax(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bin_dir = Path(tmp) / "bin"
             bin_dir.mkdir(parents=True)
-            env = dict(os.environ, CUL_BIN=str(bin_dir))
+            env = dict(os.environ, CUL_BIN=str(bin_dir), PATH="/usr/bin:/bin")
 
             # Unrelated regular file named cul
             unrelated_cul = bin_dir / "cul"
@@ -85,6 +86,46 @@ class TestShellScriptsSyntax(unittest.TestCase):
                 self.assertFalse((bin_dir / name).exists())
             self.assertTrue(unrelated_cul.is_file())
             self.assertEqual(unrelated_cul.read_text(), "#!/bin/sh\necho custom\n")
+
+
+class TestInstallScript(unittest.TestCase):
+    def _run(self, *args: str, bin_dir: Path | None = None) -> subprocess.CompletedProcess:
+        env = os.environ.copy()
+        if bin_dir is not None:
+            env["CUL_BIN"] = str(bin_dir)
+        return subprocess.run(
+            ["bash", str(INSTALL_SH), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+
+    def test_help_flag(self):
+        for flag in ("-h", "--help"):
+            with self.subTest(flag=flag):
+                r = self._run(flag)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("Usage:", r.stdout)
+                self.assertIn("--dry-run", r.stdout)
+
+    def test_dry_run_does_not_write_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            r = self._run("--dry-run", bin_dir=bin_dir)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertFalse(bin_dir.exists(), "dry-run must not create CUL_BIN")
+            for name in (
+                "computer-use-linux",
+                "computer-use-linux-agent",
+                "computer-use-linux-http",
+                "computer-use-linux-mcp",
+            ):
+                self.assertIn(str(bin_dir / name), r.stdout)
+
+    def test_unknown_flag_rejected(self):
+        r = self._run("--no-such-flag")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("unknown option", r.stderr.lower())
 
 
 if __name__ == "__main__":
